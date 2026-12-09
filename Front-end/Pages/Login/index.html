@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acesse o Estoca, seu sistema de estoque inteligente.">
+  <title>Entrar | Estoca</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth">
+
+    <!-- ===== Painel da marca (esquerda) ===== -->
+    <aside class="brand" aria-hidden="true">
+      <div class="brand__top">
+        <div class="brand__logo">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+            <path d="M3.3 7.5L12 12.5l8.7-5"/>
+            <path d="M12 22V12.5"/>
+          </svg>
+          <span>Estoca</span>
+        </div>
+      </div>
+
+      <div class="brand__content">
+        <h2>Controle seu estoque com inteligência.</h2>
+        <p>Cadastre validades por foto, dê entrada e saída com o leitor de código de barras e nunca mais perca um produto por vencimento.</p>
+
+        <ul class="features">
+          <li>
+            <span class="features__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14"/></svg>
+            </span>
+            <div>
+              <strong>Leitor de código de barras</strong>
+              <span>Entrada e saída de produtos em segundos.</span>
+            </div>
+          </li>
+          <li>
+            <span class="features__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+            <div>
+              <strong>Validade por foto</strong>
+              <span>Fotografe a data e o sistema registra para você.</span>
+            </div>
+          </li>
+          <li>
+            <span class="features__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </span>
+            <div>
+              <strong>Alertas de vencimento</strong>
+              <span>Seja avisado antes de o produto vencer.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="brand__footer">&copy; <span id="year"></span> Estoca. Todos os direitos reservados.</p>
+    </aside>
+
+    <!-- ===== Formulário (direita) ===== -->
+    <main class="panel">
+      <section class="card">
+        <header class="card__header">
+          <div class="card__logo-mobile">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+              <path d="M3.3 7.5L12 12.5l8.7-5"/>
+              <path d="M12 22V12.5"/>
+            </svg>
+            <span>Estoca</span>
+          </div>
+          <h1>Bem-vindo de volta</h1>
+          <p>Entre com sua conta para acessar o estoque.</p>
+        </header>
+
+        <!-- Mensagem geral (erro / sucesso) -->
+        <div class="alert" id="formAlert" role="alert" aria-live="polite" hidden></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field" id="emailField">
+            <label for="email">E-mail</label>
+            <div class="input">
+              <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+              <input type="email" id="email" name="email" placeholder="voce@empresa.com"
+                     autocomplete="username" autocapitalize="off" spellcheck="false" required>
+            </div>
+            <span class="field__error" id="emailError"></span>
+          </div>
+
+          <div class="field" id="passwordField">
+            <div class="field__row">
+              <label for="password">Senha</label>
+              <a href="recuperar-senha.html" class="link link--small">Esqueci minha senha</a>
+            </div>
+            <div class="input">
+              <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="password" name="password" placeholder="Digite sua senha"
+                     autocomplete="current-password" minlength="6" required>
+              <button type="button" class="input__toggle" id="togglePassword" aria-label="Mostrar senha" aria-pressed="false">
+                <svg id="iconEye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="iconEyeOff" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+              </button>
+            </div>
+            <span class="field__hint" id="capsHint" hidden>Caps Lock está ativado.</span>
+            <span class="field__error" id="passwordError"></span>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="remember" name="remember">
+            <span class="check__box"></span>
+            <span class="check__label">Lembrar meu e-mail</span>
+          </label>
+
+          <button type="submit" class="btn" id="submitBtn">
+            <span class="btn__text">Entrar</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <footer class="card__footer">
+          <p>Ainda não tem conta? <a href="cadastro.html" class="link">Criar conta</a></p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
